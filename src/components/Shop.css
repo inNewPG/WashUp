@@ -1,0 +1,50 @@
+.shop-wrapper {
+    background-color: #DDD6D1;
+    padding: 40px 60px;
+}
+
+.shop-category {
+    margin-bottom: 50px;
+}
+
+.shop-category-title {
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: #222;
+}
+
+.shop-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+
+.shop-card:hover {
+    transform: scale(1.03);
+}
+
+.shop-info {
+    padding: 16px;
+    text-align: center;
+}
+
+.shop-info h4 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.shop-price {
+    font-size: 15px;
+    color: #444;
+}
+
+.shop-rating {
+    font-size: 14px;
+    color: #777;
+    margin: 6px 0 10px;
+}
+
+.shop-info button:hover {
+    background-color: #4A4A4A;
+}

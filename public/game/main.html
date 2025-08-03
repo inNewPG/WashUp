@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <title>20191217 박하민 - 그래픽스 기말 프로젝트 'Wash Up'</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- === GSAP 및 Three.js ImportMap 설정 === -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+    <!-- === UI 영역 === -->
+    <div id="infoBox"></div>
+    <div id="orderDisplay"></div>
+    <div id="successOverlay" style="display: none;">
+        <div class="success-message">
+            올바른 세안 순서입니다! 🎉<br /><br />
+            <button id="retryBtn">다시하기</button>
+        </div>
+    </div>
+
+    <!-- === 메인 로직 === -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { ProductManager } from './productManager.js';
+        import { GameManager } from './gameManager.js';
+        import { createEnvironment } from './Environment.js';
+
+        // === 씬 설정 ===
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color("#ffffff");
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 2.5, 2.5);
+        camera.lookAt(0, 1.8, -1.2);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        document.body.appendChild(renderer.domElement);
+
+        // === 카메라 컨트롤 설정 ===
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enablePan = false;
+        controls.enableZoom = false;
+        controls.enableRotate = false;
+        controls.target.set(0, 1.8, -1.2);
+        controls.update();
+
+        // === 조명 설정 ===
+        scene.add(new THREE.AmbientLight("#ffffff", 0.5));
+        const pointLight = new THREE.PointLight("#ffffff", 5);
+        pointLight.position.set(0, 3.3, 0.5);
+        pointLight.castShadow = true;
+        scene.add(pointLight);
+
+        // === 환경 구성 (세면대, 캐비넷 등) ===
+        const { waterTexture } = createEnvironment(scene);
+
+        // === 사운드 설정 ===
+        const listener = new THREE.AudioListener();
+        camera.add(listener);
+        const sounds = {
+            water: new THREE.Audio(listener),
+            water2: new THREE.Audio(listener),
+            select: new THREE.Audio(listener),
+            accept: new THREE.Audio(listener),
+            cancle: new THREE.Audio(listener),
+            success: new THREE.Audio(listener),
+            fail: new THREE.Audio(listener)
+        };
+        const audioLoader = new THREE.AudioLoader();
+        audioLoader.load('sounds/water.mp3', b => { sounds.water.setBuffer(b); sounds.water.setLoop(true); sounds.water.setVolume(0.1); sounds.water.play(); });
+        audioLoader.load('sounds/water2.mp3', b => { sounds.water2.setBuffer(b); sounds.water2.setLoop(true); sounds.water2.setVolume(0.1); sounds.water2.play(); });
+        audioLoader.load('sounds/select.mp3', b => sounds.select.setBuffer(b));
+        audioLoader.load('sounds/accept.mp3', b => { sounds.accept.setBuffer(b); sounds.accept.setVolume(0.6); });
+        audioLoader.load('sounds/cancle.mp3', b => sounds.cancle.setBuffer(b));
+        audioLoader.load('sounds/success.mp3', b => { sounds.success.setBuffer(b); sounds.success.setVolume(0.7); });
+        audioLoader.load('sounds/fail.mp3', b => sounds.fail.setBuffer(b));
+
+        // === 제품 데이터 로드 ===
+        const [productData, productMeshes] = await Promise.all([
+            fetch('productData.json').then(res => res.json()),
+            fetch('productMeshes.json').then(res => res.json())
+        ]);
+
+        const productManager = new ProductManager(scene, productData, productMeshes, onProductClicked);
+        productManager.init();
+
+        const gameManager = new GameManager(productManager, productData, sounds);
+
+        // === 제품 클릭 콜백 연결 ===
+        function onProductClicked(name) {
+            gameManager.handleProductClick(name);
+        }
+
+        // === 클릭 이벤트 처리 ===
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('#infoBox')) {
+                productManager.handleClick(e, camera);
+            }
+        });
+
+        // === 애니메이션 루프 ===
+        function animate() {
+            requestAnimationFrame(animate);
+            gameManager.update();
+
+            // 물 흐름 애니메이션
+            if (waterTexture) {
+                waterTexture.offset.y -= 0.01;
+            }
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // === 화면 리사이즈 대응 ===
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>

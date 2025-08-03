@@ -1,0 +1,28 @@
+.tab-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #DDD6D1;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    z-index: 100;
+}
+
+.tab-nav button {
+    margin: 0 4px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #DDD6D1;
+    width: 120px;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-nav button:hover {
+    color: #929292;
+}

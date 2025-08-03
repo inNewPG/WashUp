@@ -1,0 +1,152 @@
+{
+    "cleansing_oil": [
+        {
+            "name": "클렌징오일1",
+            "price": 10000,
+            "image": "/textures/c1.png",
+            "rating": 4.2,
+            "reviews": 50
+        },
+        {
+            "name": "클렌징오일2",
+            "price": 11000,
+            "image": "/textures/c2.png",
+            "rating": 4.4,
+            "reviews": 70
+        },
+        {
+            "name": "클렌징오일3",
+            "price": 12000,
+            "image": "/textures/c3.png",
+            "rating": 4.6,
+            "reviews": 90
+        },
+        {
+            "name": "클렌징오일4",
+            "price": 11500,
+            "image": "/textures/c4.png",
+            "rating": 4.3,
+            "reviews": 65
+        }
+    ],
+    "foam_cleanser": [
+        {
+            "name": "클렌징폼1",
+            "price": 8000,
+            "image": "/textures/cf1.png",
+            "rating": 4.1,
+            "reviews": 40
+        },
+        {
+            "name": "클렌징폼2",
+            "price": 8500,
+            "image": "/textures/cf2.png",
+            "rating": 4.3,
+            "reviews": 55
+        },
+        {
+            "name": "클렌징폼3",
+            "price": 9000,
+            "image": "/textures/cf3.png",
+            "rating": 4.5,
+            "reviews": 70
+        },
+        {
+            "name": "클렌징폼4",
+            "price": 9500,
+            "image": "/textures/cf4.png",
+            "rating": 4.2,
+            "reviews": 60
+        }
+    ],
+    "toner": [
+        {
+            "name": "토너1",
+            "price": 11000,
+            "image": "/textures/t1.png",
+            "rating": 4.3,
+            "reviews": 80
+        },
+        {
+            "name": "토너2",
+            "price": 10500,
+            "image": "/textures/t2.png",
+            "rating": 4.2,
+            "reviews": 65
+        },
+        {
+            "name": "토너3",
+            "price": 12000,
+            "image": "/textures/t3.png",
+            "rating": 4.4,
+            "reviews": 90
+        },
+        {
+            "name": "토너4",
+            "price": 10000,
+            "image": "/textures/t4.png",
+            "rating": 4.1,
+            "reviews": 50
+        }
+    ],
+    "serum": [
+        {
+            "name": "세럼1",
+            "price": 16000,
+            "image": "/textures/s1.png",
+            "rating": 4.5,
+            "reviews": 95
+        },
+        {
+            "name": "세럼2",
+            "price": 17000,
+            "image": "/textures/s2.png",
+            "rating": 4.6,
+            "reviews": 110
+        },
+        {
+            "name": "세럼3",
+            "price": 18000,
+            "image": "/textures/s3.png",
+            "rating": 4.7,
+            "reviews": 130
+        },
+        {
+            "name": "세럼4",
+            "price": 15500,
+            "image": "/textures/s4.png",
+            "rating": 4.3,
+            "reviews": 85
+        }
+    ],
+    "lotion": [
+        {
+            "name": "로션1",
+            "price": 14000,
+            "image": "/textures/l1.png",
+            "rating": 4.2,
+            "reviews": 70
+        },
+        {
+            "name": "로션2",
+            "price": 14500,
+            "image": "/textures/l2.png",
+            "rating": 4.3,
+            "reviews": 75
+        },
+        {
+            "name": "로션3",
+            "price": 15000,
+            "image": "/textures/l3.png",
+            "rating": 4.4,
+            "reviews": 85
+        },
+        {
+            "name": "로션4",
+            "price": 13500,
+            "image": "/textures/l4.png",
+            "rating": 4.1,
+            "reviews": 60
+        }
+    ]
+}

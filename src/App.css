@@ -1,0 +1,64 @@
+/* src/App.css */
+body {
+  text-align: center;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, #DDD6D1, #c4c4c4);
+  color: #333;
+}
+
+.App {
+  padding-top: 60px;
+}
+
+.home-section {
+  position: relative;
+  min-height: 85vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: top;
+  background-color: #DDD6D1;
+
+  text-align: left;
+  color: #222;
+}
+
+.tab-section {
+  padding: 30px 20px;
+  background-color: #DDD6D1;
+}
+
+.product-card,
+.shop-card {
+  width: 220px;
+  background-color: #ffffffee;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.product-image,
+.shop-image {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 버튼 통일 */
+.shop-info button,
+.product-info button {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.shop-info button:hover,
+.product-info button:hover {
+  background-color: #4A4A4A;
+  transform: scale(1.05);
+}

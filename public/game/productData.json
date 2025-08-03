@@ -1,0 +1,195 @@
+{
+  "cleansing_oil": {
+    "name": "클렌징 오일",
+    "category": "cleansing1",
+    "description": "메이크업과 유분, 블랙/화이트헤드 등을 효과적으로 녹여주는 오일 타입의 세안제입니다.",
+    "texture": "textures/oil.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#F5CD00",
+        "bottomColor": "#F5CD00"
+      },
+      "cap": {
+        "color": "#ffffff"
+      },
+      "pump": {
+        "color": "#ffffff"
+      }
+    }
+  },
+  "cleansing_milk": {
+    "name": "클렌징 밀크",
+    "category": "cleansing1",
+    "description": "민감한 피부에 적합하며 부드럽게 메이크업을 제거하는 세안제입니다.",
+    "texture": "textures/milk.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#ffffff",
+        "bottomColor": "#ffffff"
+      },
+      "cap": {
+        "color": "#ffffff"
+      },
+      "pump": {
+        "color": "#ffffff"
+      }
+    }
+  },
+  "cleansing_water": {
+    "name": "클렌징 워터",
+    "category": "cleansing1",
+    "description": "화장솜을 사용해 닦아내는 가볍고 산뜻한 타입으로 간편한 클렌징에 적합한 세안제입니다.",
+    "texture": "textures/water.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#ffffff",
+        "bottomColor": "#ffffff"
+      },
+      "cap": {
+        "color": "#ffffff",
+        "opacity": 0.9
+      }
+    }
+  },
+  "cleansing_form": {
+    "name": "클렌징 폼",
+    "category": "cleansing2",
+    "description": "약산성과 약알칼리성으로 나뉘며, 잔여 노폐물 제거에 효과적인 거품 타입의 세안제입니다.",
+    "texture": "textures/form.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#7FAE52",
+        "bottomColor": "#7FAE52"
+      },
+      "cap_round": {
+        "color": "#7FAE52"
+      }
+    }
+  },
+  "soap": {
+    "name": "비누",
+    "category": "cleansing2",
+    "description": "강한 세정력을 가진 알칼리성의 기본적인 세안제입니다.",
+    "texture": "textures/soap.png"
+  },
+  "toner": {
+    "name": "토너",
+    "category": "toner",
+    "description": "피부결 정돈 및 다음 단계 흡수를 도와주는 토너류 제품입니다.",
+    "texture": "textures/toner.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#ffffff",
+        "bottomColor": "#ffffff"
+      },
+      "cap": {
+        "color": "#ffffff",
+        "opacity": 0.9
+      }
+    }
+  },
+  "skin": {
+    "name": "스킨",
+    "category": "toner",
+    "description": "가벼운 피부 보습 및 pH 밸런스를 맞춰주는 액상 타입 토너류 제품입니다.",
+    "texture": "textures/skin.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#BADCDD",
+        "bottomColor": "#BADCDD"
+      },
+      "cap": {
+        "color": "#ffffff",
+        "opacity": 0.9
+      }
+    }
+  },
+  "serum": {
+    "name": "세럼",
+    "category": "serum",
+    "description": "농축된 성분으로 특정 피부 고민에 집중 작용하는 세럼류 제품입니다.",
+    "texture": "textures/serum.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#BEE7E6",
+        "bottomColor": "#BEE7E6"
+      },
+      "half_sphere": {
+        "color": "#ffffff"
+      },
+      "cylinderB": {
+        "color": "#ffffff"
+      },
+      "cylinderC": {
+        "color": "#ffffff"
+      }
+    }
+  },
+  "ample": {
+    "name": "앰플",
+    "category": "serum",
+    "description": "화장품에 기대할 수 있는 효과들을 보여주는 고농축 기능성 세럼류 제품입니다.",
+    "texture": "textures/ample.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#CEE1F1",
+        "bottomColor": "#CEE1F1"
+      },
+      "half_sphere": {
+        "color": "#ffffff"
+      },
+      "cylinderB": {
+        "color": "#ffffff"
+      },
+      "cylinderC": {
+        "color": "#ffffff"
+      }
+    }
+  },
+  "essence": {
+    "name": "에센스",
+    "category": "serum",
+    "description": "피부에 깊은 보습과 영양을 전달하는 기능성 세럼류 제품입니다.",
+    "texture": "textures/essence.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#ffffff",
+        "bottomColor": "#ffffff"
+      },
+      "cap": {
+        "color": "#ffffff",
+        "opacity": 0.9
+      }
+    }
+  },
+  "lotion": {
+    "name": "로션",
+    "category": "moisturizer",
+    "description": "가볍고 산뜻한 마무리감을 주는 보습제류 제품입니다.<br>(샘플 제품은 수분크림)",
+    "texture": "textures/lotion.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#646E78",
+        "bottomColor": "#646E78"
+      },
+      "cap_round2": {
+        "color": "#F8F8F8"
+      }
+    }
+  },
+  "cream": {
+    "name": "크림",
+    "category": "moisturizer",
+    "description": "일반적으로 로션보다 점성이 높은 보습제류 제품입니다.",
+    "texture": "textures/cream.png",
+    "partStyles": {
+      "cylinder": {
+        "topColor": "#ffffff",
+        "bottomColor": "#ffffff"
+      },
+      "cap": {
+        "color": "#ffffff"
+      }
+    }
+  }
+}
